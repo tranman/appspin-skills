@@ -72,8 +72,8 @@ its settings to make a release, and that release is what runs.
 
 The reference's [Steps of the lifecycle](reference.md#steps-of-the-lifecycle)
 walks through the diagram. What fails before the merge goes back to Code. After
-the merge, promote refuses a commit with a failed check, so it never reaches
-production.
+the merge, promote refuses a commit whose required checks have not all passed,
+so that commit never reaches production.
 
 ## The rules
 
@@ -106,9 +106,9 @@ or skill, that says the rest.
     [Test](#test)
 13. A failed check is rerun only after you record its cause, never in the hope
     that it passes. [Test](#test)
-14. Promote moves production only to a build of `main` whose continuous
-    integration (CI) checks passed, and runs `smoke` on the candidate before the
-    move and on production after. [Deploy](#deploy)
+14. Promote moves production only to a build of `main` whose required
+    continuous integration (CI) checks passed, and runs `smoke` on the candidate
+    before the move and on production after. [Deploy](#deploy)
 15. Going back is a promote of an older commit for an App, and a revert on
     `main` released as the next version for a Software Package; there is no
     rollback command. Going back never undoes a database migration, which is
@@ -325,15 +325,20 @@ Deploy moves production to a candidate with the `promote` command, which you run
 when you decide to release.
 
 Promote checks the commit before it moves anything. It refuses a commit that is
-not on the `origin/main` branch, or whose `verify` check did not pass in CI. It
-refuses one with a check that failed or is still running. It also refuses one
-where a check listed in the `delivery.json` file's `ci.required` key was skipped
-or is missing. For an App with staging, the staging gate's `staging-smoke` and
-`staging-e2e` checks always count as listed. Promote gets each of these facts
-from an adapter but makes every decision itself, so no tool can tell it that a
-commit may ship. For an App, a commit a deploy tag records skips these checks:
-it passed the ones that existed when it went live, and one added or renamed
-since never blocks going back to it.
+not on the `origin/main` branch, or whose required checks have not all passed in
+CI. A check still pending or running, skipped, or missing has not passed. A
+check that was rerun counts at its latest attempt, and each run that reports a
+required check must pass. The required checks are:
+
+- `verify`;
+- each check the `delivery.json` file's `ci.required` key lists;
+- for an App with staging, the staging gate's `staging-smoke` and `staging-e2e`.
+
+No other check counts, so `ci.required` lists each further check that must block
+a release. Promote gets each of these facts from an adapter but makes every
+decision itself, so no tool can tell it that a commit may ship. For an App, a
+commit a deploy tag records skips these checks: it passed the ones that existed
+when it went live, and one added or renamed since never blocks going back to it.
 
 Promote then runs an App's database migrations on production, if the App has
 any, as [Database migrations](#database-migrations) says. It runs `smoke` on

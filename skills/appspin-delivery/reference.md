@@ -143,6 +143,9 @@ hosts through the adapters. None of them reads any other key.
 one name CI reports for it on a merge, run by hand, or skipped, so no name is
 built from an expression. A check that never ran has not passed, so promote
 refuses a required check that is missing or skipped, as well as one that failed.
+A rerun of a required check counts at its latest attempt, and each run that
+reports a required check must pass. Only `verify`, the checks listed here, and,
+for an App with staging, the staging gate's two checks block promote.
 Promote reads `ci.required` from the clone. A commit that a deploy tag records
 passed its checks when it went live, so promote takes that record instead, and going back is never blocked by a check added or renamed since.
 

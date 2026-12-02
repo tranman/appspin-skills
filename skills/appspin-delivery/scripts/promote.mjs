@@ -68,7 +68,7 @@ const pushTag = (name, message) => {
   git("tag", "-d", name);
   return false;
 };
-// Every required check passed on the commit; an App with staging always answers to the staging gate's.
+// Every required check passed on the commit, and no other check counts; an App with staging always answers to the staging gate's.
 const checkCi = async (sha) => {
   const required = new Set([
     "verify",
@@ -76,13 +76,12 @@ const checkCi = async (sha) => {
     ...(manifest.environments?.staging ? ["staging-smoke", "staging-e2e"] : []),
   ]);
   const checks = await call("repo", "getStatus", [sha]);
-  const bad = checks.filter((c) => c.state !== "success" && c.state !== "skipped").map((c) => `${c.name} ${c.state}`);
-  const missing = [...required].filter((n) => !checks.some((c) => c.name === n && c.state === "success"));
-  if (bad.length || missing.length)
-    refuse(
-      `CI has not passed on ${id7(sha)}: ${[...bad, ...missing.map((n) => `${n} has no passing result`)].join(", ")}.`,
-      "Only what CI has vouched for is promotable.",
-    );
+  const bad = [...required].flatMap((n) => {
+    const states = checks.filter((c) => c.name === n).map((c) => c.state);
+    return [...new Set(states.length ? states.filter((s) => s !== "success") : ["missing"])].map((s) => `${n} ${s}`);
+  });
+  if (bad.length)
+    refuse(`CI has not passed on ${id7(sha)}: ${bad.join(", ")}.`, "Only what CI has vouched for is promotable.");
   line("ci", "passed");
 };
 

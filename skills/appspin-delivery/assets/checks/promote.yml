@@ -20,7 +20,6 @@ permissions:
   contents: write
   checks: read
   statuses: read
-  actions: read
 
 jobs:
   promote:

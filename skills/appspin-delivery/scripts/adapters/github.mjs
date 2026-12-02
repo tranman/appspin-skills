@@ -18,27 +18,14 @@ export function getStatus(sha) {
     if (/HTTP 422/.test(a.stderr)) return null;
     return json(a) ?? fail(2, `could not read ${path}: ${firstLine(a)}`);
   };
-  const runs = api(
-    `commits/${sha}/check-runs?per_page=100`,
-    "[.check_runs[] | {name, status, conclusion, suite: .check_suite.id}]",
-  );
+  const runs = api(`commits/${sha}/check-runs?per_page=100`, "[.check_runs[] | {name, status, conclusion}]");
   if (runs === null) return [];
   const statuses = api(`commits/${sha}/status?per_page=100`, "[.statuses[] | {context, state}]");
-  // Dependabot's update jobs, and the package's promote workflow, run on main's head but say nothing about the commit.
-  const managed = api(
-    `actions/runs?head_sha=${sha}&per_page=100`,
-    "[.workflow_runs[] | {path, event, suite: .check_suite_id}]",
-  );
-  const ignored = (m) =>
-    m.path.startsWith("dynamic/dependabot/") ||
-    (m.event === "workflow_dispatch" && m.path === ".github/workflows/promote.yml");
   return [
-    ...runs
-      .filter((c) => !managed.some((m) => m.suite === c.suite && ignored(m)))
-      .map((c) => ({
-        name: c.name,
-        state: c.status !== "completed" ? "pending" : (CONCLUSION[c.conclusion] ?? "failure"),
-      })),
+    ...runs.map((c) => ({
+      name: c.name,
+      state: c.status !== "completed" ? "pending" : (CONCLUSION[c.conclusion] ?? "failure"),
+    })),
     ...statuses.map((s) => ({ name: s.context, state: s.state === "error" ? "failure" : s.state })),
   ];
 }

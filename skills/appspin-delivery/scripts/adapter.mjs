@@ -1,6 +1,6 @@
 // The adapter a role names in delivery.json: a module of this folder's adapters/, imported and
 // called directly. A failure throws an Error whose code is 1 refused, 2 could not check, 3 not set up.
-// A repo adapter exports getStatus(sha): every CI result on that exact commit, as [{ name, state }],
+// A repo adapter exports getStatus(sha): every CI result on that exact commit, a rerun at its latest attempt, as [{ name, state }],
 // state pending, success, failure, or skipped; [] for none.
 // A deploy adapter, an App's, exports find(sha): the candidate for exactly that commit, never the
 // newest, as { id, url }, url serving it on production settings with no traffic, and the address smoke

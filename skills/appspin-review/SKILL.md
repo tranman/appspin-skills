@@ -47,11 +47,19 @@ only the brief's design, correctness, and security items. Record it as
 
 Act on what comes back with superpowers' `receiving-code-review`, or on your own
 the same way: verify each finding against the branch's backlog items, their
-acceptance criteria and Out of scope alike, then fix it on the branch when the
-change fails an acceptance criterion, breaks what worked before, loses data, or
-opens a security hole, or when its fix is a cut to the change. File any other
-finding, including one about behaviour no criterion names, as a backlog item
-or drop it, and say which for each, with the reason for a drop.
+acceptance criteria and Out of scope alike. Drop a finding not worth acting on,
+with the reason: one that is wrong, a rare case that does no harm, a matter of
+taste, already decided, or ruled out by an item's Out of scope. When a finding's
+fix needs the operator's call, such as a choice between approaches or taking the
+change to cases or behaviour its items do not cover, ask them whether to fix it
+now or file it; where they said ahead of time to take your recommendation, for
+this review or in the project's `AGENTS.md` file, take it. File a finding the
+branch's items do not need, whose fix reaches beyond what the branch changes or
+breaks, as a backlog item, and fix the rest on the branch, working out the fix
+and making any obvious call yourself. Say what became of each, with the reason
+for each drop or filing, and "on the operator's call" or "on their word ahead of
+time" where either decided it. A question no one can answer yet stays open, and
+review goes on.
 Push the fixes. A finding you drop a second time goes in the draft body's Design
 under **Settled**, with its reason; give every later review that list, and tell
 it not to raise what it lists. When a finding matches one the **Settled** list
@@ -124,7 +132,7 @@ on GitHub, `gh pr create --head <branch> --title <title>
 - **The design is rejected, not the code:** the branch stops and the
   change goes back to brainstorming or the backlog. Do not try to revise it.
 - **A batch of several items:** on a batch branch, as each item is built, run
-  step 1's reviews once on that item alone and take each finding the three ways,
+  step 1's reviews once on that item alone and take each finding as step 1 does,
   with no round judge, unless the project turns off the review of each item.
   Every review's base is the commit before the item; the intent is the item's,
   and the brief's item 1 waits for the whole-branch review. The item's lines go

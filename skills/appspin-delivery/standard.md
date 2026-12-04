@@ -210,10 +210,18 @@ Five rules hold whatever tool fills the role:
   it, and the pull request's **Review** section says so. You weigh that review
   as weaker than a fresh one. The agent that wrote the branch never decides
   when review ends.
-- A finding is fixed when the change fails an acceptance criterion, breaks what
-  worked before, loses data, or opens a security hole, or when its fix is a cut
-  to the change. Any other finding, including one about behaviour no criterion
-  names, is filed or dropped with its reason. You can overturn any of them.
+- A finding not worth acting on is dropped with its reason: it is wrong, a rare
+  case that does no harm, a matter of taste, already decided, or ruled out by an
+  item's **Out of scope**. Some fixes need your call, such as a choice between
+  approaches or taking the change to cases or behaviour its items do not cover.
+  For those, the agent asks you whether to fix the finding now or file it. If
+  you told it to take its recommendation, for that review or in the project's
+  `AGENTS.md` file, it does so without asking. A finding your items do not need,
+  whose fix reaches beyond what the branch changes or breaks, is filed. The
+  agent fixes the rest on the branch, working out the fix and making any obvious
+  call itself. The **Review** section records what became of each finding, and
+  whether your call or your word ahead of time decided it. You can overturn any
+  of them.
 - You judge what a reviewer cannot: the intent, the approach, the wording, an
   App's screens, and the **Upgrade** line. Your "approved" names the branch's
   top commit, and a commit after it reopens review.

@@ -1,5 +1,5 @@
 # An App's deploy, with the account token in the CLOUDFLARE_API_TOKEN secret. On adopt's branch it prints
-# the account's workers.dev subdomain, for delivery.json's origins. On each merge it builds and deploys
+# the workers.dev subdomain for delivery.json's origins: its own, else the account's. On each merge it builds and deploys
 # staging, and builds and uploads production's candidate, whose deploy check promote requires; each job
 # builds with its GitHub environment's variables and secrets.
 name: deploy

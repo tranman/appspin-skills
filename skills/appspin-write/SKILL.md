@@ -52,10 +52,14 @@ repeat, or, given the earlier version, what the reader lost; where the reading
 jumps or stumbles and where words are spent for nothing, ranked by how much
 each hurts, since clarity comes before a specific size; and two answers as the
 named reader, whether it can say what the document is for after reading it,
-and which claim it would not trust or could not follow without more. Take each finding one of three ways: fixed, recorded
-where the project tracks work, or dropped with the reason. When the harness
-cannot start a fresh context, review in your own and say so in the report; the
-person who asked weighs an author's review as the weaker one.
+and which claim it would not trust or could not follow without more. Drop a
+finding not worth acting on, with the reason. When a fix needs the call of the
+person who asked, ask them whether to make it or record it where the project
+tracks work, unless they said ahead of time to take your recommendation. Record
+there a finding the change does not need, whose fix reaches beyond what it
+changes or breaks, and fix the rest.
+When the harness cannot start a fresh context, review in your own and say so
+in the report; the person who asked weighs an author's review as the weaker one.
 
 A fix larger than a word, a fact, or wording taken as written from the step 4
 reviewer or the person who asked makes text no reviewer has read: run steps 3

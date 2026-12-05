@@ -47,19 +47,37 @@ only the brief's design, correctness, and security items. Record it as
 
 Act on what comes back with superpowers' `receiving-code-review`, or on your own
 the same way: verify each finding against the branch's backlog items, their
-acceptance criteria and Out of scope alike. Drop a finding not worth acting on,
-with the reason: one that is wrong, a rare case that does no harm, a matter of
-taste, already decided, or ruled out by an item's Out of scope. When a finding's
-fix needs the operator's call, such as a choice between approaches or taking the
-change to cases or behaviour its items do not cover, ask them whether to fix it
-now or file it; where they said ahead of time to take your recommendation, for
-this review or in the project's `AGENTS.md` file, take it. File a finding the
-branch's items do not need, whose fix reaches beyond what the branch changes or
-breaks, as a backlog item, and fix the rest on the branch, working out the fix
-and making any obvious call yourself. Say what became of each, with the reason
-for each drop or filing, and "on the operator's call" or "on their word ahead of
-time" where either decided it. A question no one can answer yet stays open, and
-review goes on.
+acceptance criteria and Out of scope alike.
+
+<!-- findings: begin -->
+
+Each finding takes the first outcome below that applies, and the pull
+request's **Review** section says which, with its reason:
+
+1. **Fixed** on the branch when the change fails an acceptance criterion,
+   breaks what worked, loses data, opens a security hole, or adds what the
+   branch's items do not need.
+2. **Dropped** when the finding is wrong, a matter of taste, a rare case that
+   does no harm, already decided, or ruled out by an item's **Out of scope**.
+3. **Filed as #n** when its fix reaches beyond what the branch changes and the
+   branch's items do not need that fix.
+4. **The operator's call**, fixed, filed, or dropped, when the fix needs that
+   call: a choice between approaches, or behaviour no item asks for. Where the
+   operator gave their word to take the agent's recommendation, in the
+   project's `AGENTS.md` file or for this review, the agent follows its own
+   recommendation and records `on their word: '<quote>'`. With their word,
+   when the agent has no recommendation, it files the finding and records
+   `needs the operator: <question>`. Without their word, when the operator is
+   in the session, the agent asks them and records `on the operator's call`.
+   When the review runs on its own, the agent files the finding and records
+   `operator not asked`.
+5. **Fixed** otherwise, the agent working out the fix and making any obvious
+   call itself.
+
+No finding is left without an outcome, and the operator can overturn any of
+them.
+<!-- findings: end -->
+
 Push the fixes. A finding you drop a second time goes in the draft body's Design
 under **Settled**, with its reason; give every later review that list, and tell
 it not to raise what it lists. When a finding matches one the **Settled** list
@@ -71,15 +89,17 @@ For each document a person reads that the branch changes, run `appspin-write`'s
 steps 3 to 5 on it as it stands, with every line the branch changed marked, and
 the kind, reader, and job the draft body's Design names. Run them once per
 round, before its judge, a document the branch first changes in a round's fix
-included; the round judge, not step 4's own rule, decides whether they run again.
-Without `appspin-write`, skip the documents' review, and record each as
+included; the round judge, not step 4's own rule, decides whether they run
+again. Take their findings by the finding rule above. Without `appspin-write`,
+skip the documents' review, and record each as
 `- write <path> at <sha>: skipped, no appspin-write`.
 
 After each round, start a round judge in a fresh context with
-[references/judge.md](references/judge.md), every round's findings and what
-became of each, every earlier judge line, the Design's **Settled** list, the
-diff of the fixes, and the branch's diff. Do what it says. On "continue", run
-this step's reviews again: the brief and the code review on the round's fixes,
+[references/judge.md](references/judge.md), the finding rule above, the
+branch's backlog items, the project's `AGENTS.md`, every round's findings and
+what became of each, every earlier judge line, the Design's **Settled** list,
+the diff of the fixes, and the branch's diff. Do what it says. On "continue",
+run this step's reviews again: the brief and the code review on the round's fixes,
 their base the commit the last round read, with the branch's diff for context,
 and the write review on each document a fix touched, whole, with the changed
 lines marked, since an edit to prose can reach any part of it. On "clean",

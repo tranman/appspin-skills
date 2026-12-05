@@ -14,4 +14,4 @@ Upgrade: none <!-- What a project must do to take this release, or none. The mer
 
 ## Review
 
-<!-- Filled by the author after the AI review: a line per review, `- <review> at <sha>: ...`, as the review role's tool, `appspin-review` by default, lists them, with each finding and what became of it: fixed, filed as #n, or dropped. At `approved`, the line `approved` at <sha> and `Size: +<added>/−<removed>` go above them. -->
+<!-- Filled by the author after the AI review: a line per review, `- <review> at <sha>: ...`, as the review role's tool, `appspin-review` by default, lists them, with each finding and what became of it: fixed, dropped, or filed as #n, with its reason, and `on the operator's call`, `on their word: '<quote>'`, `operator not asked`, or `needs the operator: <question>` where one applies. At `approved`, the line `approved` at <sha> and `Size: +<added>/−<removed>` go above them. -->

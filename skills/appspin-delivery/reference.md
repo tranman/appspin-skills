@@ -114,7 +114,9 @@ and its id appears in a branch name and a pull request's `Closes` line. An item
 is closed as done when its pull request merges, which a `Closes` line does where
 the merge lands on the default branch, `main`. It is closed as won't do, such as
 "not planned" or "duplicate" on GitHub, when it is superseded, a duplicate,
-retired, or obsolete, only on a person's word, with the reason added first.
+retired, obsolete, or a finding the operator settled, such as a review finding
+in an item titled `Settled:`. Each is closed only on a person's word, with the
+reason added first.
 
 ## The manifest
 

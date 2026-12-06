@@ -25,9 +25,10 @@ First draft the pull request's body from the project's template,
 none, or else from a `Closes` line, **Design**, **Seen**, and **Review**. Fill all but **Review**, so the reviewer
 has the description to check and your **Seen** to compare.
 
-Give every review in this step that takes them, in every round, the **Settled**
-lists of the last ten merged pull requests and of the draft body's Design, and
-tell it not to raise what they hold.
+Give every review in this step that takes them, in every round, the draft body's
+**Settled** list and the backlog's items titled `Settled:` and closed as won't
+do, each with its reason. Tell it not to raise what the list holds, nor what
+such an item holds unless the branch changes what it settled.
 
 Then start a reviewer in a fresh context, never your own, and give it the
 contents of `references/brief.md`; the intent, the spec or the draft body when
@@ -64,7 +65,9 @@ request's **Review** section says which, with its reason:
    call: a choice between approaches, or a fix that adds behaviour no item
    asks for. When the operator is in the session, the agent asks them and
    records `on the operator's call`. When the review runs on its own, the
-   agent files the finding and records `operator not asked`.
+   agent records `operator not asked`. Where the change fails an acceptance
+   criterion, breaks what worked, loses data, or opens a security hole, it
+   makes the fix it judges best; it files any other such finding.
 3. **Fixed** on the branch when the change fails an acceptance criterion,
    breaks what worked, loses data, opens a security hole, or adds what the
    branch's items do not need.
@@ -78,7 +81,10 @@ them.
 <!-- findings: end -->
 
 Push the fixes. A finding you drop a second time goes in the draft body's Design
-under **Settled**, with its reason.
+under **Settled**, with its reason. Offer the operator a backlog item for it,
+titled `Settled: <the finding>`, so later branches do not raise it, and on their
+word file it and close it as won't do with that reason. A review that runs on
+its own files no `Settled:` item, and makes the offer in step 2.
 
 For each document a person reads that the branch changes, run `appspin-write`'s
 steps 3 to 5 on it as it stands, with every line the branch changed marked, and
@@ -92,7 +98,8 @@ skip the documents' review, and record each as
 After each round, start a round judge in a fresh context with
 [references/judge.md](references/judge.md), the finding rule above, the
 branch's backlog items, the project's `AGENTS.md`, every round's findings and
-what became of each, every earlier judge line, the **Settled** lists,
+what became of each, every earlier judge line, the **Settled** list and the
+`Settled:` won't-do items,
 the diff of the fixes, and the branch's diff. Do what it says. On "continue",
 run this step's reviews again: the brief and the code review on the round's fixes,
 their base the commit the last round read, with the branch's diff for context,
@@ -114,7 +121,8 @@ judge's line is the whole branch's last, its verdict `clean` or
 `stop needs confirmation, confirmed by the operator`. Run
 `node <appspin-review>/scripts/check-review.mjs <file>` on the body; a
 gap goes back to step 1. Then push, and give the operator the host's
-comparison link for the branch against the default branch, and those lines.
+comparison link for the branch against the default branch, those lines, and any
+`Settled:` offer a review run on its own left waiting.
 They read the intent, the design against it, the wording, the surfaces of a UI
 change, and any `Upgrade` line. Revise what they ask, run the round judge on it
 as in step 1, do what it says, run the check, and push; repeat until nothing is

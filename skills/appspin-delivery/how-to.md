@@ -292,8 +292,11 @@ with the commit it read and what became of each finding.
    names, or records your confirmed stop.
 2. Read the draft body's **Design** section, which says what changes and why,
    then how. Its **Settled** list, if there is one, holds each finding the agent
-   dropped twice, with the reason. Reviewers do not raise those again, nor what
-   the **Settled** lists of the last ten merged pull requests hold.
+   dropped twice, with the reason, and later rounds skip what it holds. For each
+   finding, the agent offers you a backlog item titled `Settled:` when it drops
+   the finding, or now after a review that ran on its own. Answer yes or no. On
+   your yes, it files the item and closes it as won't do, and later branches'
+   reviews skip that finding unless the branch changes what it settled.
    Expected: you know whether the approach is right. If it is wrong, stop the
    branch and send the item back to the backlog or to planning, because revising
    the code cannot fix it.

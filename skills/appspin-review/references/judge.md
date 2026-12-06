@@ -3,9 +3,10 @@
 You decide whether review runs another round. You did not write the branch or
 its fixes. You have the finding rule, the branch's backlog items, the project's
 `AGENTS.md`, every round's findings and what became of each, every earlier
-round's verdict, the settled findings of the Design and of the last ten merged
-pull requests, the diff of the fixes made since the last round read the branch,
-and the branch's whole diff.
+round's verdict, the Design's settled findings and the backlog's `Settled:`
+won't-do items, each of which does not hold where the branch changes what it
+settled, the diff of the fixes made since the last round read the branch, and
+the branch's whole diff.
 
 Return one verdict and the reason for it:
 

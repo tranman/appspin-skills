@@ -7,9 +7,10 @@ may read the rest of the codebase.
 Read the intent first — the spec, or the pull request body when that holds the
 design, and the author's own account. A branch that carries several items has an
 intent per item; check each, and how the items interact. Do not raise a finding
-a **Settled** list you are given holds. Then work through this checklist, every
-line of the diff in view, and report on every item, "nothing found" included,
-so nothing is left to a later round:
+the **Settled** list holds, nor one a `Settled:` won't-do item holds unless the
+branch changes what it settled. Then work through this checklist, every line of
+the diff in view, and report on every item, "nothing found" included, so
+nothing is left to a later round:
 
 1. **The description.** The issue, Design and Seen are each present, and an
    `Upgrade:` line where the project's template or `AGENTS.md` asks for one.

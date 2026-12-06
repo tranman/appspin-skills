@@ -6,7 +6,7 @@ The appspin delivery standard is at `.agents/skills/appspin-delivery/standard.md
 
 These never vary:
 
-- Minimal: the least code, tests and text that do the job — nothing unasked, no handling for a case that cannot happen, no abstraction for one use, nothing added to lines you did not change; leave what you touch smaller where you can.
+- Minimal: the least code, tests and text that do the job — nothing unasked, no handling for a case that cannot happen, no abstraction for one use, nothing added to lines you did not change; leave what you touch smaller where you can. A comment is one line, only where the code would otherwise look wrong; the reasoning goes in the pull request.
 - Code with superpowers, or the tool `.config/appspin/delivery.json`'s `roles.coding` names instead.
 - Research and planning notes go where `roles.knowledge-base` names, or where the operator says; ask when it names no repository with a README.
 - A document a person reads is written or edited with `appspin-write`.

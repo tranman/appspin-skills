@@ -25,6 +25,10 @@ First draft the pull request's body from the project's template,
 none, or else from a `Closes` line, **Design**, **Seen**, and **Review**. Fill all but **Review**, so the reviewer
 has the description to check and your **Seen** to compare.
 
+Give every review in this step that takes them, in every round, the **Settled**
+lists of the last ten merged pull requests and of the draft body's Design, and
+tell it not to raise what they hold.
+
 Then start a reviewer in a fresh context, never your own, and give it the
 contents of `references/brief.md`; the intent, the spec or the draft body when
 that holds the design, and your own account of the change; the project's
@@ -54,23 +58,18 @@ acceptance criteria and Out of scope alike.
 Each finding takes the first outcome below that applies, and the pull
 request's **Review** section says which, with its reason:
 
-1. **Fixed** on the branch when the change fails an acceptance criterion,
+1. **Dropped** when the finding is wrong, a matter of taste, a rare case that
+   does no harm, already decided, or ruled out by an item's **Out of scope**.
+2. **The operator's call**, fixed, filed, or dropped, when the fix needs that
+   call: a choice between approaches, or a fix that adds behaviour no item
+   asks for. When the operator is in the session, the agent asks them and
+   records `on the operator's call`. When the review runs on its own, the
+   agent files the finding and records `operator not asked`.
+3. **Fixed** on the branch when the change fails an acceptance criterion,
    breaks what worked, loses data, opens a security hole, or adds what the
    branch's items do not need.
-2. **Dropped** when the finding is wrong, a matter of taste, a rare case that
-   does no harm, already decided, or ruled out by an item's **Out of scope**.
-3. **Filed as #n** when its fix reaches beyond what the branch changes and the
+4. **Filed as #n** when its fix reaches beyond what the branch changes and the
    branch's items do not need that fix.
-4. **The operator's call**, fixed, filed, or dropped, when the fix needs that
-   call: a choice between approaches, or behaviour no item asks for. Where the
-   operator gave their word to take the agent's recommendation, in the
-   project's `AGENTS.md` file or for this review, the agent follows its own
-   recommendation and records `on their word: '<quote>'`. With their word,
-   when the agent has no recommendation, it files the finding and records
-   `needs the operator: <question>`. Without their word, when the operator is
-   in the session, the agent asks them and records `on the operator's call`.
-   When the review runs on its own, the agent files the finding and records
-   `operator not asked`.
 5. **Fixed** otherwise, the agent working out the fix and making any obvious
    call itself.
 
@@ -79,11 +78,7 @@ them.
 <!-- findings: end -->
 
 Push the fixes. A finding you drop a second time goes in the draft body's Design
-under **Settled**, with its reason; give every later review that list, and tell
-it not to raise what it lists. When a finding matches one the **Settled** list
-of any of the last ten merged pull requests holds, offer the operator a line
-that settles it for the project's `AGENTS.md`, outside its `## How we work`
-section, which adopt rewrites.
+under **Settled**, with its reason.
 
 For each document a person reads that the branch changes, run `appspin-write`'s
 steps 3 to 5 on it as it stands, with every line the branch changed marked, and
@@ -97,7 +92,7 @@ skip the documents' review, and record each as
 After each round, start a round judge in a fresh context with
 [references/judge.md](references/judge.md), the finding rule above, the
 branch's backlog items, the project's `AGENTS.md`, every round's findings and
-what became of each, every earlier judge line, the Design's **Settled** list,
+what became of each, every earlier judge line, the **Settled** lists,
 the diff of the fixes, and the branch's diff. Do what it says. On "continue",
 run this step's reviews again: the brief and the code review on the round's fixes,
 their base the commit the last round read, with the branch's diff for context,

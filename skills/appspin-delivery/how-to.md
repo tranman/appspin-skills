@@ -292,7 +292,8 @@ with the commit it read and what became of each finding.
    names, or records your confirmed stop.
 2. Read the draft body's **Design** section, which says what changes and why,
    then how. Its **Settled** list, if there is one, holds each finding the agent
-   dropped twice, with the reason, and later reviews do not raise those again.
+   dropped twice, with the reason. Reviewers do not raise those again, nor what
+   the **Settled** lists of the last ten merged pull requests hold.
    Expected: you know whether the approach is right. If it is wrong, stop the
    branch and send the item back to the backlog or to planning, because revising
    the code cannot fix it.

@@ -217,23 +217,18 @@ Five rules hold whatever tool fills the role:
   Each finding takes the first outcome below that applies, and the pull
   request's **Review** section says which, with its reason:
 
-  1. **Fixed** on the branch when the change fails an acceptance criterion,
+  1. **Dropped** when the finding is wrong, a matter of taste, a rare case that
+     does no harm, already decided, or ruled out by an item's **Out of scope**.
+  2. **The operator's call**, fixed, filed, or dropped, when the fix needs that
+     call: a choice between approaches, or a fix that adds behaviour no item
+     asks for. When the operator is in the session, the agent asks them and
+     records `on the operator's call`. When the review runs on its own, the
+     agent files the finding and records `operator not asked`.
+  3. **Fixed** on the branch when the change fails an acceptance criterion,
      breaks what worked, loses data, opens a security hole, or adds what the
      branch's items do not need.
-  2. **Dropped** when the finding is wrong, a matter of taste, a rare case that
-     does no harm, already decided, or ruled out by an item's **Out of scope**.
-  3. **Filed as #n** when its fix reaches beyond what the branch changes and the
+  4. **Filed as #n** when its fix reaches beyond what the branch changes and the
      branch's items do not need that fix.
-  4. **The operator's call**, fixed, filed, or dropped, when the fix needs that
-     call: a choice between approaches, or behaviour no item asks for. Where the
-     operator gave their word to take the agent's recommendation, in the
-     project's `AGENTS.md` file or for this review, the agent follows its own
-     recommendation and records `on their word: '<quote>'`. With their word,
-     when the agent has no recommendation, it files the finding and records
-     `needs the operator: <question>`. Without their word, when the operator is
-     in the session, the agent asks them and records `on the operator's call`.
-     When the review runs on its own, the agent files the finding and records
-     `operator not asked`.
   5. **Fixed** otherwise, the agent working out the fix and making any obvious
      call itself.
 

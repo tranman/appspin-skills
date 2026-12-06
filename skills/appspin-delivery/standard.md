@@ -183,6 +183,11 @@ user flows, on that copy, and fixes what the change broke. Then it shows the
 change is done the way the item's acceptance criteria say, by running it,
 looking at it, or sending it a request.
 
+The local copy runs what deploys. Where the deploy platform builds the App
+unlike its development server, the copy is a build of the working tree, run on
+the platform's local runner. A change can pass on that server and break once
+deployed.
+
 A pull request is the agent's report to you, before it merges on your word. The agent
 drafts its description from its
 [template](assets/templates/pull-request.md). Its **Design** section says what
@@ -290,7 +295,8 @@ has one home:
 - `e2e` follows a sequence of steps someone wrote: an App's few critical flows,
   which [Google](https://sre.google/workbook/implementing-slos/) calls critical
   user journeys. A check that needs a browser is an assertion in one of a flow's
-  steps.
+  steps. A signed-in flow signs in as an ordinary user, since a user with more
+  access can see a different product, unless the flow's pages need that access.
 - `explore` is a sequence an agent makes up as it goes, looking for what nobody
   thought to check. It gets a place to start, not a list to sweep, since a list
   would make it an `e2e` test under another name.

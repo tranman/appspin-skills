@@ -74,7 +74,7 @@ Where an App runs, and which tests may run there. A
 
 |                      | what it is                                | data           | tests that may run                     |
 | -------------------- | ----------------------------------------- | -------------- | -------------------------------------- |
-| local                | the working tree on a development server  | non-production | `verify` · `smoke` · `e2e` · `explore` |
+| local                | the working tree on the agent's machine   | non-production | `verify` · `smoke` · `e2e` · `explore` |
 | staging              | `main`, built and deployed on every merge | non-production | `smoke` · `e2e` · `explore`            |
 | production candidate | `main`, built for production, no traffic  | production     | `smoke` · `e2e` · `explore`            |
 | production           | the candidate `promote` moved traffic to  | production     | `smoke` · `e2e` · `explore`            |

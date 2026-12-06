@@ -10,7 +10,7 @@ Upgrade: none <!-- What a project must do to take this release, or none. The mer
 
 ## Seen
 
-<!-- A UI change: the surfaces, widths and roles looked at. A backend change: the endpoint or command exercised and what it returned. A chore: none. -->
+<!-- A UI change: the surfaces looked at, as each role, at 375, 768, 1024, 1280 and 1920 wide unless the project's `AGENTS.md` names its widths. A backend change: the endpoint or command exercised and what it returned. A chore: none. -->
 
 ## Review
 

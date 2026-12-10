@@ -394,8 +394,9 @@ still serves traffic. Two rules keep that safe:
 - **A migration only adds:** tables, columns, and non-unique indexes, each new
   column with a default or allowed to be empty. It renames and removes nothing,
   and adds no constraint the live build's writes could break. So the live build,
-  and any older build you go back to, keep working. A removal is a later item,
-  once no build you might go back to uses it.
+  and any older build you go back to, keep working. A removal, or such a
+  constraint, is a later item, once no build you might go back to uses what it
+  removes or writes what it refuses.
 - **A migration is a numbered file, never edited once it has run anywhere.** A
   correction is a new file. The exception is a file that cannot run again as it
   is, because it failed or a restore undid it: you change it so that it makes

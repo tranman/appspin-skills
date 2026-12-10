@@ -54,6 +54,12 @@ Act on what comes back with superpowers' `receiving-code-review`, or on your own
 the same way: verify each finding against the branch's backlog items, their
 acceptance criteria and Out of scope alike.
 
+Each migration file the branch adds or changes whose first line starts with
+`-- removes:` is a finding of its own, whatever the reviewers say: what it
+removes could still be used by a build the operator might go back to. It takes
+outcome 2, the operator's call; a review that runs on its own records it
+`operator not asked` and changes nothing, even where it loses data.
+
 <!-- findings: begin -->
 
 Each finding takes the first outcome below that applies, and the pull

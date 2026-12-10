@@ -151,9 +151,12 @@ and the agent does the rest.
 
 ## Migrate a database
 
-Steps 1 to 3 set this up once for an App with a database on D1, or on Supabase
-with the App on Cloudflare Workers. Step 4 runs on each branch. Each
-migration only adds, as the [standard](standard.md#database-migrations) says.
+Steps 1 to 4 set this up once for an App with a database on D1, or on Supabase
+with the App on Cloudflare Workers. Step 5 runs on each branch. A migration
+only adds, as the [standard](standard.md#database-migrations) says, until a
+later item removes or constrains what it added, as
+[Remove or constrain a column or table](#remove-or-constrain-a-column-or-table)
+says.
 Each merge's deploy runs `migrate` on staging before staging deploys, and
 promote runs it on production before the candidate's smoke.
 
@@ -175,7 +178,16 @@ promote runs it on production before the candidate's smoke.
 2. Add `"migrate": true` to the `delivery.json` file. Expected: the next
    merge's `deploy (staging)` log shows the migrations applied before the
    deploy, and your next promote prints a `migrate` line.
-3. With Supabase:
+
+3. Copy the `migrations` line from the package's
+   `.agents/skills/appspin-delivery/assets/checks/verify.steps` file into your
+   `.config/appspin/verify.steps` file. Its argument, `migrations`, is D1's
+   folder; for Supabase, change it to `supabase/migrations`. The step fails a
+   migration the branch adds or changes that drops, renames, retypes,
+   truncates, or constrains, unless the file's first line starts
+   `-- removes:`. Expected: `make verify` prints
+   `migrations: 0 changed file(s) only add, or say what they remove`.
+4. With Supabase:
    - For staging's and production's database addresses, use Supabase's session
      pooler, on port 5432. The direct address works only over IPv6, which many
      hosts lack.
@@ -193,12 +205,39 @@ promote runs it on production before the candidate's smoke.
    Expected: the next merge's `deploy (staging)` log shows the migrations
    applied, and promote's next `migrate` line passes.
 
-4. If the branch has migrations, the agent applies them to the local copy's
+5. If the branch has migrations, the agent applies them to the local copy's
    own database before each push, then runs `e2e`. With D1, the command is
    `npx wrangler d1 migrations apply DB --local`. With Supabase,
    `npx supabase start` starts the local stack, then `npx supabase migration up`
    applies them. Expected: the pull request's **Seen** names the migrations applied
    locally.
+
+### Remove or constrain a column or table
+
+A migration that removes, renames, or retypes something, or adds a constraint,
+comes in a later item than the code change. By then production's code has
+stopped needing what the database is about to lose or refuse. A rename or a
+type change is an addition, then a removal: add the new column, move the code
+and the data to it, and remove the old column later.
+
+Once the later item's migration has run on production, do not go back past the
+first item's release: an older build still uses what the migration removed, or
+writes what it refuses.
+
+1. In one item, change the code so it no longer reads or writes what you
+   remove, or always writes what the new constraint requires. Expected: the
+   item's pull request merges.
+2. Promote it. Expected: promote prints `production now serves <id>`.
+3. In a later item, write the migration. Its first line starts `-- removes:`,
+   then says what it removes and why, such as
+   `-- removes: users.email, unused since #12`. The check reads only that
+   start; review shows you the whole file.
+   Expected: `make verify` prints
+   `migrations: 1 changed file(s) only add, or say what they remove`, and
+   review asks for your call on the file.
+4. In that item's pull request, name the first item's release in its
+   **Design**, as its `deploy/production/` tag. Expected: the **Design** names
+   the tag.
 
 ## Fix a migration
 
@@ -398,6 +437,10 @@ For an App:
 2. Tell the agent "yes" to promote `<sha>`. Expected: the same lines as a release, ending with
    `production now serves <id>`.
 
-Going back leaves the database as it is: the older build runs on it, since
-each migration only adds. To ship a fix, merge it in a new pull request. Then
-make a release.
+Going back leaves the database as it is, and the older build runs on it, since
+a migration only adds. The exception is a removal or a constraint: do not go
+back past the release its pull request's **Design** names, as
+[Remove or constrain a column or table](#remove-or-constrain-a-column-or-table)
+says.
+
+To ship a fix, merge it in a new pull request. Then make a release.

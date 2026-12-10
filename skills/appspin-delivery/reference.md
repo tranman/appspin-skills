@@ -118,6 +118,12 @@ retired, obsolete, or a finding the operator settled, such as a review finding
 in an item titled `Settled:`. Each is closed only on a person's word, with the
 reason added first.
 
+A `Settled:` item's body is the reason and a `Covers:` line naming the file or
+behaviour the finding is about. Later reviews raise the finding again only on a
+branch that changes what that line names. An item filed before `Covers:` lines
+has none, and they raise its finding again on a branch that changes what the
+item is about.
+
 ## The manifest
 
 The manifest is `delivery.json`, the project's settings file, in the `.config/appspin/` folder at

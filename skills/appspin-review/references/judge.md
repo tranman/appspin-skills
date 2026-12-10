@@ -1,12 +1,17 @@
 # The round judge
 
 You decide whether review runs another round. You did not write the branch or
-its fixes. You have the finding rule, the branch's backlog items, the project's
+its fixes. You have the finding rule, with the two findings the skill puts
+before it, on a `-- removes:` migration and on a change to what the checks run,
+the branch's backlog items, the project's
 `AGENTS.md`, every round's findings and what became of each, every earlier
 round's verdict, the Design's settled findings and the backlog's `Settled:`
-won't-do items, each of which does not hold where the branch changes what it
-settled, the diff of the fixes made since the last round read the branch, and
-the branch's whole diff.
+won't-do items, the diff of the fixes made since the last round read the branch,
+and the branch's whole diff. A `Settled:` item does not hold where the branch
+changes the file or behaviour its `Covers:` line names, or, for an item with no
+such line, what the item is about. A review that runs on its own records each
+of the two findings, and any other finding on their files,
+`operator not asked`, leaves the change as pushed, and files nothing.
 
 Return one verdict and the reason for it:
 

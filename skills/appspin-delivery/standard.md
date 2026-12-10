@@ -228,9 +228,11 @@ Five rules hold whatever tool fills the role:
      call: a choice between approaches, or a fix that adds behaviour no item
      asks for. When the operator is in the session, the agent asks them and
      records `on the operator's call`. When the review runs on its own, the
-     agent records `operator not asked`. Where the change fails an acceptance
-     criterion, breaks what worked, loses data, or opens a security hole, it
-     makes the fix it judges best; it files any other such finding.
+     agent records `operator not asked`. In such a review, where the change
+     fails an acceptance criterion, breaks what worked, loses data, or opens a
+     security hole, the agent also makes the smallest fix that ends that failure
+     and records what it fixed. Where no fix ends the failure, the agent leaves the
+     finding for the operator. It files the rest.
   3. **Fixed** on the branch when the change fails an acceptance criterion,
      breaks what worked, loses data, opens a security hole, or adds what the
      branch's items do not need.

@@ -27,8 +27,10 @@ has the description to check and your **Seen** to compare.
 
 Give every review in this step that takes them, in every round, the draft body's
 **Settled** list and the backlog's items titled `Settled:` and closed as won't
-do, each with its reason. Tell it not to raise what the list holds, nor what
-such an item holds unless the branch changes what it settled.
+do, each with its reason and any `Covers:` line. Tell it not to raise what the list holds, nor what
+such an item holds unless the branch changes the file or behaviour its
+`Covers:` line names, or, for an item with no such line, what the item is
+about.
 
 Then start a reviewer in a fresh context, never your own, and give it the
 contents of `references/brief.md`; the intent, the spec or the draft body when
@@ -58,7 +60,22 @@ Each migration file the branch adds or changes whose first line starts with
 `-- removes:` is a finding of its own, whatever the reviewers say: what it
 removes could still be used by a build the operator might go back to. It takes
 outcome 2, the operator's call; a review that runs on its own records it
-`operator not asked` and changes nothing, even where it loses data.
+`operator not asked`, changes nothing, and files nothing, whatever the file
+breaks.
+
+A branch that changes what the checks run is a finding of its own too, on the
+brief's line, listing each of these files it changes: `.githooks/pre-push`;
+`verify.yml`, `deploy.yml`, `promote.yml`, and `staging.yml` in
+`.github/workflows/`; `verify.steps`, `smoke.steps`, and `delivery.json` in
+`.config/appspin/`; the task runner's `verify`, `smoke`, `e2e`, and `promote`
+commands; the How we work block in `AGENTS.md`; `.agents/skills/appspin-delivery/`
+and `.agents/skills/appspin-review/`, or, in the package's own repository,
+`skills/appspin-delivery/assets/checks/`, `skills/appspin-delivery/scripts/`,
+and `skills/appspin-review/`. A project adds a file by a line of its
+own in `AGENTS.md`. The finding takes outcome 2 before outcome 1 can drop it;
+a review that runs on its own records it `operator not asked`, leaves the change
+as pushed, and files nothing, whatever the change breaks. In such a review, any
+other finding on a file of either kind is recorded and left the same way.
 
 <!-- findings: begin -->
 
@@ -71,9 +88,11 @@ request's **Review** section says which, with its reason:
    call: a choice between approaches, or a fix that adds behaviour no item
    asks for. When the operator is in the session, the agent asks them and
    records `on the operator's call`. When the review runs on its own, the
-   agent records `operator not asked`. Where the change fails an acceptance
-   criterion, breaks what worked, loses data, or opens a security hole, it
-   makes the fix it judges best; it files any other such finding.
+   agent records `operator not asked`. In such a review, where the change
+   fails an acceptance criterion, breaks what worked, loses data, or opens a
+   security hole, the agent also makes the smallest fix that ends that failure
+   and records what it fixed. Where no fix ends the failure, the agent leaves the
+   finding for the operator. It files the rest.
 3. **Fixed** on the branch when the change fails an acceptance criterion,
    breaks what worked, loses data, opens a security hole, or adds what the
    branch's items do not need.
@@ -88,8 +107,9 @@ them.
 
 Push the fixes. A finding you drop a second time goes in the draft body's Design
 under **Settled**, with its reason. Offer the operator a backlog item for it,
-titled `Settled: <the finding>`, so later branches do not raise it, and on their
-word file it and close it as won't do with that reason. A review that runs on
+titled `Settled: <the finding>`, its body the reason and a `Covers:` line naming
+the file or behaviour the finding is about, so later branches do not raise it,
+and on their word file it and close it as won't do. A review that runs on
 its own files no `Settled:` item, and makes the offer in step 2.
 
 For each document a person reads that the branch changes, run `appspin-write`'s
@@ -102,10 +122,12 @@ skip the documents' review, and record each as
 `- write <path> at <sha>: skipped, no appspin-write`.
 
 After each round, start a round judge in a fresh context with
-[references/judge.md](references/judge.md), the finding rule above, the
+[references/judge.md](references/judge.md), the finding rule above, with the
+two findings of their own before it, on a `-- removes:` migration and on a
+change to what the checks run, the
 branch's backlog items, the project's `AGENTS.md`, every round's findings and
 what became of each, every earlier judge line, the **Settled** list and the
-`Settled:` won't-do items,
+`Settled:` won't-do items with their `Covers:` lines,
 the diff of the fixes, and the branch's diff. Do what it says. On "continue",
 run this step's reviews again: the brief and the code review on the round's fixes,
 their base the commit the last round read, with the branch's diff for context,
@@ -127,8 +149,9 @@ judge's line is the whole branch's last, its verdict `clean` or
 `stop needs confirmation, confirmed by the operator`. Run
 `node <appspin-review>/scripts/check-review.mjs <file>` on the body; a
 gap goes back to step 1. Then push, and give the operator the host's
-comparison link for the branch against the default branch, those lines, and any
-`Settled:` offer a review run on its own left waiting.
+comparison link for the branch against the default branch, those lines, each
+finding a review run on its own left `operator not asked`, and any `Settled:`
+offer it left waiting.
 They read the intent, the design against it, the wording, the surfaces of a UI
 change, and any `Upgrade` line. Revise what they ask, run the round judge on it
 as in step 1, do what it says, run the check, and push; repeat until nothing is

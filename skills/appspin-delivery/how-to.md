@@ -30,9 +30,8 @@ install replaces them.
    git log --first-parent <the tag you had>..<the newest tag>
    ```
 
-   Expected: you know each **Upgrade** line, unless it says `none`. You have
-   made each change a line says must come before the update. Adopt applies the
-   other lines after the install. If you are not ready for a release, pin the
+   Expected: you have made each change a line says must come before the
+   update; adopt applies the rest. If you are not ready for a release, pin the
    one before it in the next step.
 
 2. In the folder or repository, run the installer from an agent session, such as with
@@ -44,13 +43,9 @@ install replaces them.
    ```
 
    Expected: the version installed, the skills it installed, and a last line;
-   or `not installed yet`, with what the folder needs first.
-   If adopt's check passed, the line starts `Next: adopt the project` and lists
-   any files adopt would write: a missing `CLAUDE.md` or `delivery.json` file,
-   and each package piece, a file the package owns, that is missing or differs.
-   If the check stopped, the line starts `Next: fix this` and gives the reason,
-   such as an `AGENTS.md` file whose package section has a begin marker and no
-   end marker.
+   or `not installed yet`, with what the folder needs first. The last line
+   starts `Next: adopt the project`, with the files adopt would write, or
+   `Next: fix this`, with the reason.
 
 3. If the installer says `not installed yet`, it lists what the folder needs,
    each with its command. Two steps can be yours: installing GitHub's
@@ -67,11 +62,9 @@ install replaces them.
    as no access to the repository on GitHub. Expected: a last line that does
    not start `Next: fix this`.
 6. Leave what the installer wrote uncommitted. Expected: the agent starts
-   adopt, as [Adopt a project](#adopt-a-project) describes. Adopt's branch
-   carries what the installer wrote. On an update, adopt also applies each
-   **Upgrade** line since the release you had that still applies. The **Seen**
-   section of adopt's pull request names each line it applied and each it
-   skipped, or says it could not read them.
+   [adopt](#adopt-a-project), whose branch carries what the installer wrote.
+   On an update, adopt's pull request names in **Seen** each **Upgrade** line
+   it applied and each it skipped.
 
 ## Adopt a project
 
@@ -108,11 +101,10 @@ Once adopt has started, it works on its own branch, `adopt`.
    the `accounts.store` key names another file, before the staging workflow
    first runs. Expected: the secret is listed in the repository's Actions
    secrets.
-5. When the checks pass, say "merge". Expected: the agent merges it, then
-   runs each check that could not run
-   before the merge and reports it, the staging gate's `staging-smoke` and
-   `staging-e2e` included. If one fails, the agent opens a branch to fix it,
-   and adoption is not done until every check passes.
+5. When the checks pass, say "merge". Expected: the agent merges it, then runs
+   and reports each check that could not run before the merge, the staging
+   gate's `staging-smoke` and `staging-e2e` included. Adoption is done when
+   every check passes; the agent fixes a failure on a new branch.
 
 Without an agent, `bash .agents/skills/appspin-delivery/scripts/adopt.sh` writes
 the package's pieces and a missing `CLAUDE.md` file, turns the push hook on,
@@ -137,12 +129,11 @@ and the agent does the rest.
    Cloudflare shows the token once.
 4. In a terminal of your own, not the agent's, at the repository's folder, run
    `gh secret set CLOUDFLARE_API_TOKEN` and paste the token at its prompt. When
-   the agent runs it, Claude Code's `!` included, gh gets no input and stores
-   an empty secret.
-   Never paste it into the agent's chat: it can deploy the App's workers, or for a
-   new App every worker in the account, and reach every database in the
-   account. Expected: `gh secret list` names
-   `CLOUDFLARE_API_TOKEN`, and the agent goes on with adopt.
+   the agent runs it, Claude Code's `!` included, gh stores an empty secret.
+   Never paste the token into the agent's chat: it can deploy the App's workers,
+   or for a new App every worker in the account, and reach every database in the
+   account. Expected: `gh secret list` names `CLOUDFLARE_API_TOKEN`, and the
+   agent goes on with adopt.
 5. If the App's build or its migrations read variables or secrets, such as a
    public key or a database's address, set each in the repository's
    `staging` and `production` environments, under **Settings**,
@@ -170,10 +161,9 @@ promote runs it on production before the candidate's smoke.
    	@npx wrangler d1 migrations apply DB --remote
    ```
 
-   The workflows run it with no terminal, so if you change the command, the
-   command must fail, not prompt, when a secret is missing. A prompt with no
-   input can exit 0, which reads as a pass. Expected: `make -n migrate` prints
-   the command.
+   The workflows run it with no terminal, so a command of your own must fail,
+   not prompt, when a secret is missing: a prompt with no input can exit 0,
+   which reads as a pass. Expected: `make -n migrate` prints the command.
 
 2. Add `"migrate": true` to the `delivery.json` file. Expected: the next
    merge's `deploy (staging)` log shows the migrations applied before the
@@ -183,14 +173,12 @@ promote runs it on production before the candidate's smoke.
    `.agents/skills/appspin-delivery/assets/checks/verify.steps` file into your
    `.config/appspin/verify.steps` file. Its argument, `migrations`, is D1's
    folder; for Supabase, change it to `supabase/migrations`. The step fails a
-   migration the branch adds or changes that drops, renames, retypes,
-   truncates, or constrains, unless the file's first line starts
-   `-- removes:`. Expected: `make verify` prints
+   changed migration that drops, renames, retypes, truncates, or constrains,
+   unless its first line starts `-- removes:`. Expected: `make verify` prints
    `migrations: 0 changed file(s) only add, or say what they remove`.
 4. With Supabase:
    - For staging's and production's database addresses, use Supabase's session
-     pooler, on port 5432. The direct address works only over IPv6, which many
-     hosts lack.
+     pooler, on port 5432; the direct address needs IPv6, which many hosts lack.
    - Add the `supabase` package, its command-line tool, to the `package.json`
      file's `devDependencies`, so `npx` runs the version you pinned. The
      `migrate` command is
@@ -206,19 +194,16 @@ promote runs it on production before the candidate's smoke.
    applied, and promote's next `migrate` line passes.
 
 5. If the branch has migrations, the agent applies them to the local copy's
-   own database before each push, then runs `e2e`. With D1, the command is
-   `npx wrangler d1 migrations apply DB --local`. With Supabase,
-   `npx supabase start` starts the local stack, then `npx supabase migration up`
-   applies them. Expected: the pull request's **Seen** names the migrations applied
-   locally.
+   own database before each push, then runs `e2e`. Expected: the pull
+   request's **Seen** names the migrations applied locally.
 
 ### Remove or constrain a column or table
 
 A migration that removes, renames, or retypes something, or adds a constraint,
-comes in a later item than the code change. By then production's code has
-stopped needing what the database is about to lose or refuse. A rename or a
-type change is an addition, then a removal: add the new column, move the code
-and the data to it, and remove the old column later.
+comes in a later item than the code change, once production's code no longer
+needs what the database will lose or refuse. A rename or a type change is an
+addition, then a removal: add the new column, move the code and the data to it,
+and remove the old column later.
 
 Once the later item's migration has run on production, do not go back past the
 first item's release: an older build still uses what the migration removed, or
@@ -330,32 +315,32 @@ with the commit it read and what became of each finding.
    Expected: the agent runs another round on only what the judge's reason
    names, or records your confirmed stop.
 2. Read the draft body's **Design** section, which says what changes and why,
-   then how. Its **Settled** list, if there is one, holds each finding the agent
-   dropped twice, with the reason, and later rounds skip what it holds. For each
-   finding, the agent offers you a backlog item titled `Settled:` when it drops
-   the finding, or now after a review that ran on its own. Answer yes or no. On
-   your yes, it files the item and closes it as won't do, and later branches'
-   reviews skip that finding unless the branch changes what it settled.
-   Expected: you know whether the approach is right. If it is wrong, stop the
-   branch and send the item back to the backlog or to planning, because revising
-   the code cannot fix it.
-3. Read the **Review** section. Overturn what became of any finding you disagree
-   with. Expected: each finding's outcome is one you agree with.
-4. Read the diff for its wording, the screens of a user interface change, and
+   then how. Expected: you know whether the approach is right. If it is wrong,
+   stop the branch and send the item back to the backlog or to planning, because
+   revising the code cannot fix it.
+3. Read the **Review** section, and overturn any finding's outcome you
+   disagree with. A finding recorded `operator not asked` came from a review
+   that ran without you, on a schedule or in the background. That review made
+   the smallest fix for a failure, and filed or left the rest: decide each.
+   Expected: each finding's outcome is one you agree with.
+4. If an offer of a `Settled:` item is waiting, answer yes or no. The agent
+   offers one for a finding it dropped a second time, listed in **Design**
+   under **Settled**, so later branches skip that finding unless they change
+   what it is about. Expected: a yes files the item and closes it as won't do;
+   a no leaves the finding in **Settled** only.
+5. Read the diff for its wording, the screens of a user interface change, and
    the **Upgrade** line. Expected: a list of things to ask, or none.
-5. Ask. The agent revises and pushes. Repeat until nothing is left to ask.
+6. Ask. The agent revises and pushes. Repeat until nothing is left to ask.
    Expected: after each revision, the agent reports the round judge's verdict
    or, as in step 1, asks you whether another round runs.
-6. Say "approved". The word names the commit at the top of the branch. Expected:
+7. Say "approved". The word names the commit at the top of the branch. Expected:
    the agent records it as the first line of the **Review** section, with the
    change's size, and opens the pull request. If you say it before you have the
-   compare link and the **Review** section, the agent does not record it, gives
-   you both, and asks for "approved" again. After "approved", a push to the
-   branch reopens review.
-7. When the checks on the pull request pass, and a second person has approved
+   compare link and the **Review** section, the agent gives you both and asks
+   again. After "approved", a push to the branch reopens review.
+8. When the checks on the pull request pass, and a second person has approved
    where your team has one, say "merge". Expected: the agent merges it, and
-   the repository host deletes the
-   branch, by the settings adopt applied.
+   the repository host deletes the branch, by the settings adopt applied.
 
 ## Ship several items in one pull request
 
@@ -384,10 +369,9 @@ one, or the patch number with `make promote ARGS=--patch`.
 
 You decide when to release. For an App, say "yes" to the agent: it starts the
 promote workflow, which reads the token from the repository's secrets, and
-reports each line. For a Software
-Package, run the task runner's `promote` command, with make `make promote`, or
-ask the agent to run it. Either way it runs only when you say so. Where the
-steps below run promote, they mean that.
+reports each line. For a Software Package, run the task runner's `promote`
+command, such as `make promote`, or ask the agent to. Either way, it runs only
+when you say so; the steps below call that running `promote`.
 
 1. Run `promote`. Expected: one line per check and its result. For an App, the
    `migrate` command's output under its line when promote runs it, then the

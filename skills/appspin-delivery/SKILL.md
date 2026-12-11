@@ -295,6 +295,13 @@ When the operator describes a change and asks for an item:
    `roles.backlog` names it, such as `gh issue create` for `github-issues`, and
    give them its id.
 
+## End a branch
+
+If the local copy that How we work's end-of-branch step 1 runs reads a
+shared database, apply no migration to it without the operator's word, since
+others test against it: use the project's trial run of the migrations, if it has
+one, or record in **Seen** that they were not tried.
+
 ## Promote
 
 It checks CI, runs an App's database migrations where the manifest's `migrate`
@@ -310,7 +317,7 @@ An App promotes in its `promote.yml` workflow instead, which reads the token
 from the repository's secrets;
 the agent starts it, as below.
 
-A failure before the move changes nothing but what a migration added; after
+A failure before the move changes nothing but what a migration did; after
 it, promote prints the go-back command, or, when only the deploy tag failed,
 the command that writes it. For an App with staging, the CI it checks always includes the staging
 gate's `staging-smoke` and `staging-e2e`. To go

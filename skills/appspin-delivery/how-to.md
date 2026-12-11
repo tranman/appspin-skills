@@ -230,17 +230,19 @@ writes what it refuses.
    isn't recorded as run. Expected: the next merge's deploy applies it.
 2. If promote refused with `the migration failed.`, the file usually meets data
    that staging lacks. Fix that data by hand, or change the file so that it runs
-   and makes the same tables and columns. Expected: the next promote's `migrate`
-   line passes.
-3. If a migration ran but is wrong, add a new one that adds the right column.
-   Expected: the next merge's deploy applies it.
-4. If a migration damaged production's data, go back to the release before it,
-   as in [Go back to an earlier release](#go-back-to-an-earlier-release), then
-   restore the database to a time before the migration ran:
+   and makes the same change. Expected: the next promote's `migrate` line
+   passes.
+3. If a migration that adds ran but is wrong, add a new one that adds what was
+   meant. Expected: the next merge's deploy applies it.
+4. If a migration damaged production's data or removed the wrong thing, go
+   back to the release before it, as in
+   [Go back to an earlier release](#go-back-to-an-earlier-release), then restore
+   production's database, and staging's, to a time before the migration ran:
    `npx wrangler d1 time-travel restore DB --timestamp=<time>`, or Supabase's
    dashboard. A restore loses every later write, and the database no longer
-   records the file as run, so change the file so that it does no harm before
-   you promote again. Expected: the damaged rows hold their earlier values.
+   records the file as run, so change the file so that it makes only the change
+   the code on `main` needs before you promote again. Expected: what the
+   migration damaged or removed is back as it was.
 
 ## Set up a clone
 

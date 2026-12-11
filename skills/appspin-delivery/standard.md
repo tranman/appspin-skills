@@ -111,8 +111,10 @@ or skill, that says the rest.
     before the move and on production after. [Deploy](#deploy)
 15. Going back is a promote of an older commit for an App, and a revert on
     `main` released as the next version for a Software Package; there is no
-    rollback command. Going back never undoes a database migration, which is
-    why each migration only adds.
+    rollback command. Going back never undoes a database migration, so a
+    migration only adds. A removal, or a constraint the live build's writes
+    could break, comes in a later item, once production runs the code change
+    that stops needing it; once it runs, do not go back past that release.
     [Operate](#operate), [Database migrations](#database-migrations)
 16. An `explore` run is never a gate, writes to the product only as a test may,
     and leaves its records and report in the `.explore/` folder and its block in
@@ -194,12 +196,13 @@ drafts its description from its
 changes and why, and its **Seen** section says what was run or looked at and
 what it showed, with any failure the change did not cause.
 
-At the end of the branch, or of each item on a batch branch, the agent deletes
-the tests, designs, and plans it wrote. It keeps a test that an acceptance
-criterion asks it to keep, as [Questions](#questions) explains. A project keeps
-any of them with a line of its own in the `AGENTS.md` file. Then, once every
-item is done, the agent pushes the branch, and the push hook runs `verify`. The
-loop ends when you say "approved" at the end of [review](#review).
+When [review](#review) starts on the branch, or on each item of a batch branch
+as it is built, the agent deletes the tests, designs, and plans it wrote; a
+batch item's deletion waits for the branch's push. It keeps a test that an
+acceptance criterion asks it to keep, as [Questions](#questions) explains. A
+project keeps any of them with a line of its own in the `AGENTS.md` file. Once
+every item is done, the agent pushes the branch, and the push hook runs
+`verify`. The loop ends when you say "approved" at the end of review.
 
 ## Review
 
@@ -265,6 +268,9 @@ then builds, away from any developer's machine, so nothing from one reaches
 production. The `verify` command runs three times. It runs in the push hook,
 which also refuses a push to `main`. It runs on the pull request, which merges
 only when it passes. And it runs on `main` after the merge.
+
+CI only calls the task runner, the tool that runs the project's commands. Each
+check's logic lives in a script, so you can run any check on your own machine.
 
 A merge commit makes every change on `main` one merge you can find, read, or
 revert. Each merge leaves `main` ready to release, its documentation included.
@@ -396,14 +402,17 @@ still serves traffic. Two rules keep that safe:
 - **A migration only adds:** tables, columns, and non-unique indexes, each new
   column with a default or allowed to be empty. It renames and removes nothing,
   and adds no constraint the live build's writes could break. So the live build,
-  and any older build you go back to, keep working. A removal, or such a
-  constraint, is a later item, once no build you might go back to uses what it
-  removes or writes what it refuses.
+  and any older build you go back to, keep working. The exception is a removal,
+  or such a constraint. It comes in a later item, once production's code no
+  longer uses what it removes or writes what it refuses; once it runs, do not go
+  back past that code's release. A rename or a type change is an addition, then
+  a removal.
 - **A migration is a numbered file, never edited once it has run anywhere.** A
-  correction is a new file. The exception is a file that cannot run again as it
-  is, because it failed or a restore undid it: you change it so that it makes
-  the same tables and columns. Where staging already ran the original file, it
-  won't run the edited one, so review is its only check before production.
+  correction is a new file. The exception is a file that should not run again as
+  it is. One that failed is changed so that it makes the same change. One a
+  restore undid is changed so that it makes only the change the code on `main`
+  needs. Where staging already ran the original file,
+  it won't run the edited one, so review is its only check before production.
 
 Staging's deploy runs the migration first, so staging's checks test it; an App
 without staging has no such run. Promote then runs the task runner's `migrate`
@@ -412,7 +421,7 @@ than a release or than production's. If the migration fails, traffic stays
 where it was, and files applied before the failed one stay. A file that
 fails isn't recorded as run, so the next promote runs it again, once you have
 fixed it or the data it meets. If the candidate's `smoke` fails, traffic stays
-too, and what the migration added remains, harmlessly.
+too, and any migration that ran stays applied.
 
 Going back never undoes a migration. Restoring production's database is the last
 resort, for damaged data, since a restore loses every write made after its

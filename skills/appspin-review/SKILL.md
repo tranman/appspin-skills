@@ -20,7 +20,13 @@ open the pull request on `approved`, and merge it only on the operator's
 
 ### 1. The AI reviews the branch
 
-First draft the pull request's body from the project's template,
+First delete the designs, plans, and tests the branch added that its acceptance
+criteria do not keep, unless a line in the project's `AGENTS.md` keeps them,
+and push. Find them with `git diff --name-status <base>..HEAD`, `<base>` being
+`git merge-base origin/HEAD HEAD`, and the tests added to a file it changed in
+that file's diff.
+
+Then draft the pull request's body from the project's template,
 `.github/pull_request_template.md`, adding a **Review** section where it has
 none, or else from a `Closes` line, **Design**, **Seen**, and **Review**. Fill all but **Review**, so the reviewer
 has the description to check and your **Seen** to compare.
@@ -184,14 +190,14 @@ on GitHub, `gh pr create --head <branch> --title <title>
 - **The design is rejected, not the code:** the branch stops and the
   change goes back to brainstorming or the backlog. Do not try to revise it.
 - **A batch of several items:** on a batch branch, as each item is built, run
-  step 1's reviews once on that item alone and take each finding as step 1 does,
-  with no round judge, unless the project turns off the review of each item.
-  Every review's base is the commit before the item; the intent is the item's,
-  and the brief's item 1 waits for the whole-branch review. The item's lines go
-  under a `### #<n>` heading after the whole branch's lines; the check ignores
-  them. Then run step 1 on the whole branch, giving the reviewer every item's
-  intent and what became of each item's findings. The pull request has a
-  `Closes` line per item.
+  step 1's deletion, without its push, and reviews once on that item alone,
+  their base the commit before the item, and take each finding as step 1 does,
+  with no round judge, unless the project turns off the review of each item. The
+  intent is the item's, and the brief's item 1 waits for the whole-branch
+  review. The item's lines go under a `### #<n>` heading after the whole
+  branch's lines; the check ignores them. Then run step 1 on the whole branch,
+  giving the reviewer every item's intent and what became of each item's
+  findings. The pull request has a `Closes` line per item.
 - **Running on its own, on a schedule or in the background:** implement, push,
   and run step 1 in full, then stop at
   the feature branch until the operator reviews it; never open a pull request,

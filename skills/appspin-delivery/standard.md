@@ -298,9 +298,9 @@ has one home:
   simulated page, such as jsdom, belongs here: it checks what a component does,
   never how a page looks.
 - `smoke` checks that a build is up, one probe at a time. For an App, a probe is
-  one read-only request, judged by its status and a string; for a Software
-  Package, it is one check that a commit installs. Each probe has a control, a
-  check that must fail, so a probe whose control passes too is inconclusive,
+  one read-only request, judged by its status and a string in its response; for
+  a Software Package, it is one check that a commit installs. Each probe has a
+  control, a check that must fail, so a probe whose control passes too is inconclusive,
   never a pass.
 - `e2e` follows a sequence of steps someone wrote: an App's few critical flows,
   which [Google](https://sre.google/workbook/implementing-slos/) calls critical
@@ -326,6 +326,12 @@ then rerun. A second such record for the same check means the cause is the
 check's own. A cause in the check or the product is fixed on a branch. Until
 that fix merges, you may skip a flaky test if you mark it with the item that
 names the fix.
+
+One more rule holds for staging: search engines must never index it. It is
+public, and its pages would compete with production's in search results.
+Each staging response tells search engines not to index the site. `smoke`
+checks that staging's responses carry that instruction, and that responses at
+production's own address do not.
 
 ### Testing on production data
 

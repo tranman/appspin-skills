@@ -87,8 +87,9 @@ run it again here. Each piece's file, and who owns it, is in the reference's
      as development dependencies with the lockfile updated, and `setup`
      installs its browser after the hooks line; renaming the App's own
      command for its flows to `e2e` is proposed with its CI job;
-   - for an App with staging, a `/health` that reports `commit`; the staging
-     gate arrives as step 7 says;
+   - for an App with staging, a `/health` that reports `commit`, and the
+     `noindex` header on staging's responses; the staging gate arrives as
+     step 7 says;
    - an open `explore log` item, empty, where the backlog has none;
    - where the project keeps its hooks in husky's `.husky/`,
      `sh .githooks/pre-push "$@" || exit 1` as its pre-push's first command,
@@ -186,7 +187,8 @@ on "another round", go on as `appspin-review` says. An explore run's budget is
    Move its files to the repository's root, and remove the folder, its sample
    test with the `test` script and vitest that run it, and its `deploy`
    script, since a deploy goes only through the workflows; then commit them on
-   adopt's branch. Add the `/health` that
+   adopt's branch. Add the `/health` and
+   staging's `noindex` header that
    [references/cloudflare.md](references/cloudflare.md) describes. Ask once
    whether they will open the App on this machine or from another, then start
    it and give them its address: `localhost`, or, from another, this machine's

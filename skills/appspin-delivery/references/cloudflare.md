@@ -20,6 +20,14 @@ the App with one account API token, kept as a repository secret. Their logic is
   and `/` in a repository with no code of its own, after a trial's scaffolder
   where there is one, named in the pull request as the project's
   own, and proposes the endpoint in a project with an App.
+- **Search engines never index staging.** The worker adds the
+  `X-Robots-Tag: noindex` header to every response where `ENV` is `staging`, and
+  never in production. Static assets skip the worker. So where the App has
+  them, its `_headers` file adds the same header to
+  `https://<app>-staging.<subdomain>.workers.dev/*`, which matches only
+  staging's address. Adopt writes the code that sends the header, and the
+  `_headers` rule where the App has static assets, with `/health`. It proposes
+  them in a project with an App.
 - **`.gitignore` lists `.wrangler/`,** since an untracked file there sends every
   promote to a worktree.
 - **The workflows,** package pieces adopt writes once `roles.deploy` is
@@ -36,8 +44,18 @@ the App with one account API token, kept as a repository secret. Their logic is
   `e2e`, with no default.
 - **`smoke.steps`:** `answers`, `environment`, and, where the App has a
   database, `connected`, against `/health`, and one probe per key page, each
-  with a control that must fail. It expects staging where the origin's host has
+  with a control that must fail. The file expects staging where the origin's host has
   `-staging`, and production otherwise, a candidate's preview URL included.
+- **The `robots` probe** in `smoke.steps` answers part of the right-environment
+  question. It requests a key page that answers 200 without a redirect, `/` by
+  default. Like the rest of the file, it decides by host. Where the host has
+  `-staging`, the response must carry the `X-Robots-Tag: noindex` header. On a
+  candidate's preview URL, whose host starts with eight hexadecimal characters
+  and a dash, it checks only the 200, since
+  [Cloudflare adds the header there](https://developers.cloudflare.com/workers/versions-and-deployments/preview-urls/).
+  Anywhere else, such as production or a local copy, the response must lack
+  it. Its control expects the same page to lack `Content-Type`, a header every
+  response has, so the control fails whenever the probe can read headers.
 
 ## The token
 

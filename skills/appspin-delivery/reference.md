@@ -33,6 +33,9 @@ commit or release tag a [Software Package](#terms) installs from. The task runne
 it must give way to one already set, as make's `ORIGIN ?=` does. An App's [probes](#terms)
 answer four questions: the address answers, it is the right environment, it
 reaches its database and services where it has them, and each key page answers.
+On staging, the right-environment question also asks that responses tell search
+engines not to index the site. At production's own address, it asks that they
+do not.
 A probe's request may carry a header, such as a stored session cookie. A check
 that needs a second request is `e2e`, not `smoke`.
 
@@ -313,7 +316,7 @@ The words and names the standard and this page use in their own sense.
 | judgment            | a decision a person, or an agent, makes by weighing what it reads                                                                                                                                                                               |
 | operator            | you: the person who approves the agents' work                                                                                                                                                                                                   |
 | package             | the appspin delivery package: the skills and scripts that carry the standard into a project                                                                                                                                                     |
-| probe               | one check in `smoke`, paired with a control: for an App, one read-only request to one address, judged by its status and a string; for a Software Package, one check that a commit installs                                                      |
+| probe               | one check in `smoke`, paired with a control: for an App, one read-only request to one address, judged by its status and a string in its response; for a Software Package, one check that a commit installs                                      |
 | "ready"             | an item whose outcome and criteria are written, or a branch pushed with `verify` passing                                                                                                                                                        |
 | role                | a job a tool must do, such as holding the backlog                                                                                                                                                                                               |
 | round judge         | a fresh agent that decides, after each round of review fixes and after each of your revisions, whether another round runs. When the rounds are not converging, or it would say "continue" a third time in a row, it leaves that decision to you |
